@@ -9,10 +9,11 @@ __author__ = "Deven Surana"
 
 # region IMPORTS
 from pick import pick
+import random
 # endregion
 
 # region GLOBAL VARIABLES
-options = ["yes", "no"]
+options = ["Yes", "No"]
 # endregion
 
 # region HELPER FUNCTIONS
@@ -24,16 +25,37 @@ def yes_no(action):
 
 def display_input(text, options):
     action = pick(options, text, indicator="=>", default_index=0, clear_screen=False)[0]
-    return action
+    return action.lower()
+
+def load_file_to_list(file, list):
+    f = open(file)
+
+    for line in f:
+        list.append(line.strip())
 
 # endregion
 
 def main():
     global options
 
+    # region VARS/LIST
     include_numbers = None
-    include_uppercase = None
     include_special_chars = None
+    include_uppercase = None
+
+    special_char_amount = 0
+    uppercase_amount = 0
+    number_amount = 0
+    regular_amount = 0
+    total = random.randint(10, 26)
+
+    numbers = []
+    special_chars = []
+    letters = []
+    selected_chars = []
+
+    password = ""
+    # endregion
 
     # region PASSWORD RULE INPUT
     include_numbers = yes_no(display_input("Do you want to use numbers? ", options))
@@ -42,22 +64,55 @@ def main():
     else:
         print("You will not have any numbers in your password.")
 
+    include_special_chars = yes_no(display_input("Do you want to include special characters? ", options))
+    if include_special_chars:
+        print("Special characters will be included in your password.")
+    else:
+        print("You will not have any special characters in your password.")
+
     include_uppercase = yes_no(display_input("Do you want to include uppercase letters? ", options))
     if include_uppercase:
         print("Uppercase letters will be included in your password.")
     else:
         print("You will not have any uppercase letters in your password.")
 
-    include_special_chars = yes_no(display_input("Do you want to include special characters? ", options))
-    if include_special_chars:
-        print("Special characters will be included in your password.")
-    else:
-        print("You will not have any special characters in your password.")
+
+
     # endregion
 
-    print("Numbers:", include_numbers)
-    print("Uppercase:", include_uppercase)
-    print("Special characters:", include_special_chars)
+    # region FIND CHAR AMOUNTS AND LOAD CHARS
+    load_file_to_list("letters.txt", letters)
+    if include_uppercase:
+        uppercase_amount = random.randint(1, 6)
+    if include_numbers:
+        numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        number_amount = random.randint(1, 4)
+    if include_special_chars:
+        load_file_to_list("special_chars.txt", special_chars)
+        special_char_amount = random.randint(1, 4)
+
+    regular_amount = total - (uppercase_amount + special_char_amount + number_amount)
+    # endregion
+
+    # region PICK RANDOM CHARACTERS
+    for _ in range(regular_amount):
+        selected_chars.append(random.choice(letters))
+    for _ in range(number_amount):
+        selected_chars.append(random.choice(numbers))
+    for _ in range(special_char_amount):
+        selected_chars.append(random.choice(special_chars))
+    for _ in range(uppercase_amount):
+        selected_chars.append(random.choice(letters).upper())
+    # endregion
+
+    # region ASSEMBLE PASSWORD
+    for _ in range(len(selected_chars)):
+        tmp = random.choice(selected_chars)
+        password += str(tmp)
+        selected_chars.remove(tmp)
+    # endregion
+
+    print("\nYour password is:", password)
 
 if __name__ == "__main__":
     main()
