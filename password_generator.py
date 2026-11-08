@@ -38,10 +38,11 @@ def load_file_to_list(file, list):
 def main():
     global options
 
-    # region VARS/LIST
+    # region VARS/LISTS
     include_numbers = None
     include_special_chars = None
     include_uppercase = None
+    easy_remember = None
 
     special_char_amount = 0
     uppercase_amount = 0
@@ -76,14 +77,25 @@ def main():
     else:
         print("You will not have any uppercase letters in your password.")
 
+    easy_remember = display_input("Do you want to have an easy to remember password (words, not random letters)? ", options)
+    if easy_remember:
+        print("Your password will be easy to remember with words as the building blocks.")
+    else:
+        print("Your password will be completely random letters.")
+
 
 
     # endregion
 
     # region FIND CHAR AMOUNTS AND LOAD CHARS
-    load_file_to_list("letters.txt", letters)
-    if include_uppercase:
-        uppercase_amount = random.randint(1, 6)
+    if easy_remember:
+        load_file_to_list("words.txt", letters)
+        if not include_uppercase:
+            letters = [item.lower() for item in letters]
+    else:
+        load_file_to_list("letters.txt", letters)
+        if include_uppercase:
+            uppercase_amount = random.randint(1, 6)
     if include_numbers:
         numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         number_amount = random.randint(1, 4)
@@ -92,6 +104,8 @@ def main():
         special_char_amount = random.randint(1, 4)
 
     regular_amount = total - (uppercase_amount + special_char_amount + number_amount)
+    if easy_remember:
+        regular_amount = random.randint(1, 4)
     # endregion
 
     # region PICK RANDOM CHARACTERS
