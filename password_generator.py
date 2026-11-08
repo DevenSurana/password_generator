@@ -2,11 +2,6 @@
 # 11/8/26
 __author__ = "Deven Surana"
 
-# Steps:
-# get creation rules from user
-# load relevant characters
-# randomly create password
-
 # region IMPORTS
 from pick import pick
 import random
@@ -57,6 +52,10 @@ def main():
 
     password = ""
     # endregion
+
+    print("Welcome to Password Generator!")
+    print("The first step will be to answer some questions about what symbols you want in your password, then we will generate it!")
+    input("Press enter to continue...")
 
     # region PASSWORD RULE INPUT
     include_numbers = yes_no(display_input("Do you want to use numbers? ", options))
