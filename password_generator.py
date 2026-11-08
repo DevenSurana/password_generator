@@ -89,7 +89,7 @@ def main():
 
     # region FIND CHAR AMOUNTS AND LOAD CHARS
     if easy_remember:
-        load_file_to_list("words.txt", letters)
+        load_file_to_list("oxford_5000.txt", letters)
         if not include_uppercase:
             letters = [item.lower() for item in letters]
     else:
